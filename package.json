@@ -1,0 +1,14 @@
+
+{
+  "name": "node22-multistage-app",
+  "version": "1.0.0",
+  "description": "Node.js 22 application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
+
