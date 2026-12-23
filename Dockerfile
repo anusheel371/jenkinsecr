@@ -18,25 +18,20 @@ RUN npm ci
 COPY server.js ./
 
 
-
 FROM node:22-slim AS final
 
 WORKDIR /usr/local/app
 
 ENV NODE_ENV=production
 
-RUN groupadd --system appgroup && \
-    useradd --system --gid appgroup --create-home appuser
-
-COPY --from=dependencies --chown=appuser:appgroup \
+COPY --from=dependencies \
     /usr/local/app/node_modules ./node_modules
 
-COPY --from=build --chown=appuser:appgroup \
+COPY --from=build \
     /usr/local/app/server.js ./server.js
 
-COPY --chown=appuser:appgroup package.json ./
-
-USER appuser
+COPY --from=build \
+    /usr/local/app/package.json ./package.json
 
 EXPOSE 3000
 
